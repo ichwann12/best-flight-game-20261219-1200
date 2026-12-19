@@ -1,0 +1,23 @@
+/* Garuda Meridian stage: one full-window canvas, letterboxed on wide screens. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: #10182e; overflow: hidden;
+  font-family: "Trebuchet MS", Verdana, system-ui, sans-serif;
+}
+#stage {
+  position: fixed; inset: 0;
+  display: grid; place-items: center;
+  background: radial-gradient(120% 120% at 50% 40%, #1d2a4a 0%, #0a0f20 70%);
+}
+#sky-canvas {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block; background: #f7b267;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  cursor: crosshair;
+}
+#vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(90% 90% at 50% 45%, transparent 62%, rgba(10, 8, 24, 0.28) 100%);
+}
